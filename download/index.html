@@ -30,6 +30,48 @@
  campionati.">
 <meta name="twitter:image" content="https://infostudio25lab-ux.github.io/matchline_privacy/download/anteprima.png">
 
+<script>
+  /* Da telefono si va subito allo store giusto: iPhone e iPad all'App
+     Store, Android su Google Play. Dal computer resta la pagina con i
+     due bottoni. Il codice ?c= del link diventa la campagna dello store
+     (su Google Play subito, sull'App Store quando PT e' riempito), cosi'
+     le console dicono da quale link arrivano le installazioni. Nessun
+     dato della persona: solo il nome della campagna. */
+  (function () {
+    var APPLE = "https://apps.apple.com/it/app/id6812703242";
+    var PLAY = "https://play.google.com/store/apps/details?id=com.studio25lab.matchline";
+    var PT = "";  /* provider token di App Store Connect, per le campagne iOS */
+
+    var c = "";
+    try {
+      c = (new URLSearchParams(location.search).get("c") || "")
+        .toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
+    } catch (e) {}
+
+    var apple = APPLE, play = PLAY;
+    if (c) {
+      play += "&referrer=" + encodeURIComponent(
+        "utm_source=" + c + "&utm_medium=link&utm_campaign=" + c);
+      if (PT) apple += "?pt=" + PT + "&ct=" + c + "&mt=8";
+    }
+    window.MATCHLINE_STORE = { apple: apple, play: play };
+
+    var ua = navigator.userAgent || "";
+    var ios = /iPhone|iPad|iPod/.test(ua) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    var android = /Android/i.test(ua);
+    if (!ios && !android) return;
+
+    /* Una volta sola per visita: chi torna indietro vede i bottoni
+       invece di essere rimandato allo store. */
+    var gia = false;
+    try { gia = sessionStorage.getItem("ml-store") === "1";
+          sessionStorage.setItem("ml-store", "1"); } catch (e) {}
+    document.documentElement.className += " da-telefono";
+    if (!gia) location.replace(ios ? apple : play);
+  })();
+</script>
+
 <style>
   /* Manrope servito da qui, non da una CDN: la pagina non fa nessuna
      richiesta fuori da questo repository. */
@@ -127,6 +169,22 @@
     .claim { font-size: 19px; }
   }
 
+  .cosa {
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.5;
+    margin: 14px 0 0;
+    max-width: 24em;
+    opacity: .85;
+  }
+  .aiuto {
+    display: none;
+    color: var(--tenue);
+    font-size: 14px;
+    margin: 28px 0 0;
+  }
+  .da-telefono .aiuto { display: block; }
+
   footer {
     margin-top: 56px;
     font-size: 13px;
@@ -160,13 +218,15 @@
   </svg>
   <h1>MatchLine</h1>
   <p class="claim">Statistiche del calcio in tempo reale</p>
+  <p class="cosa">Scegli i tuoi giocatori e ti arrivano i loro gol, assist e cartellini mentre si gioca, e se vuoi anche tiri e falli. Gratis.</p>
+  <p class="aiuto">Se lo store non si è aperto, tocca il bottone qui sotto.</p>
 
   <div class="store">
-    <a href="https://apps.apple.com/it/app/id6812703242">
+    <a id="link-apple" href="https://apps.apple.com/it/app/id6812703242">
       <img class="apple" src="app-store-badge.svg"
            alt="Scarica MatchLine su App Store" width="156" height="52">
     </a>
-    <a href="https://play.google.com/store/apps/details?id=com.studio25lab.matchline">
+    <a id="link-play" href="https://play.google.com/store/apps/details?id=com.studio25lab.matchline">
       <img class="play" src="google-play-badge.png"
            alt="Disponibile su Google Play" width="175" height="68">
     </a>
@@ -177,6 +237,16 @@
   <a href="../">Informativa sulla privacy</a><span>·</span><a
    href="../supporto/">Supporto</a>
 </footer>
+
+<script>
+  /* I bottoni portano la stessa campagna del rimando automatico. */
+  (function () {
+    var s = window.MATCHLINE_STORE;
+    if (!s) return;
+    document.getElementById("link-apple").href = s.apple;
+    document.getElementById("link-play").href = s.play;
+  })();
+</script>
 
 </body>
 </html>
