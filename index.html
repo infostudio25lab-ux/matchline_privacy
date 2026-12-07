@@ -64,7 +64,7 @@
 <header>
   <div class="wrap">
     <h1>Informativa sulla privacy</h1>
-    <p>Matchline — ultimo aggiornamento: 12 novembre 2026</p>
+    <p>Matchline — ultimo aggiornamento: 7 dicembre 2026</p>
   </div>
 </header>
 
@@ -74,14 +74,15 @@
 
 <p>Questa informativa descrive come l'applicazione <strong>Matchline</strong>
 tratta le informazioni degli utenti. Matchline è sviluppata da
-Studio25Lab e fornisce statistiche calcistiche sulla Serie A, sulle coppe
-europee e sui principali campionati europei e sudamericani.</p>
+Studio25Lab e fornisce statistiche calcistiche sul calcio italiano, sulle
+coppe europee e sudamericane e sui principali campionati del mondo.</p>
 
 <div class="nota">
   <p><strong>In sintesi:</strong> Matchline non richiede registrazione,
   non crea account e non chiede mai nome, email o altri dati anagrafici.
   Le preferenze restano sul dispositivo. Le eccezioni sono tre: le
-  <strong>notifiche</strong>, perché se le attivi il nostro server deve
+  <strong>notifiche</strong> e, su iPhone, le <strong>partite sulla
+  schermata di blocco</strong>, perché se le attivi il nostro server deve
   sapere a quale dispositivo mandarle e di che cosa — e solo quello —, i
   <strong>rapporti sugli errori</strong>, che ci dicono quando l'app si
   blocca e che puoi spegnere dalle Impostazioni, e il <strong>codice per
@@ -112,13 +113,17 @@ del dispositivo:</p>
   <li>impostazioni delle notifiche, compresa la scelta sui riepiloghi di
   giornata</li>
   <li>lingua e tema chiaro o scuro</li>
+  <li>l'ordine dei creator nella sezione Fanta</li>
   <li>frequenza di aggiornamento dei dati in tempo reale</li>
+  <li>su iPhone, le scelte sulle partite della schermata di blocco e gli
+  stemmi che vi compaiono</li>
   <li>la scelta sull'invio dei rapporti sugli errori</li>
 </ul>
 
 <p>Queste informazioni restano sul dispositivo e vengono eliminate
-disinstallando l'applicazione. Finché le notifiche sono spente e non crei
-un codice per più dispositivi, non lasciano mai il telefono.</p>
+disinstallando l'applicazione. Finché le notifiche e le partite sulla
+schermata di blocco sono spente e non crei un codice per più dispositivi,
+non lasciano mai il telefono.</p>
 
 <h2>La rosa letta dagli screenshot</h2>
 
@@ -178,8 +183,8 @@ solo di usarli.</p>
 
 <p>Se attivi le notifiche, l'app utilizza <strong>Firebase Cloud
 Messaging</strong>, servizio di Google, per recapitare gli avvisi sugli
-eventi delle partite che hai scelto di seguire e, se li lasci accesi, i
-riepiloghi di giornata.</p>
+eventi delle partite che hai scelto di seguire, gli avvisi dei creator
+che segui e, se li lasci accesi, i riepiloghi di giornata.</p>
 
 <p>Firebase assegna al dispositivo un identificatore tecnico (token)
 necessario a consegnare i messaggi. Il token è legato all'installazione
@@ -191,12 +196,35 @@ seguire le partite e sapere chi vuole essere avvisato e di cosa. Qui
 sotto c'è l'elenco preciso di ciò che conserva.</p>
 
 <p>Puoi disattivare le notifiche in qualsiasi momento dalle impostazioni
-dell'app o del sistema operativo. Da quel momento l'app smette di
-mandare qualsiasi cosa.</p>
+dell'app o del sistema operativo. Da quel momento non ti arriva più
+nessuna notifica e l'app smette di mandare qualsiasi cosa, tranne quello
+che serve ad aggiornare le partite sulla schermata di blocco, se le tieni
+accese: lo spieghiamo qui sotto.</p>
 
 <p>Il trattamento da parte di Google è regolato dalla
 <a href="https://policies.google.com/privacy" target="_blank"
 rel="noopener">informativa sulla privacy di Google</a>.</p>
+
+<h2>Partite sulla schermata di blocco</h2>
+
+<p>Su iPhone puoi tenere sulla schermata di blocco fino a cinque partite
+che segui, con risultato, minuto e marcatori. Si attivano nelle
+Impostazioni dell'app, con «Partite sulla schermata di blocco».</p>
+
+<p>Per aggiornarle mentre il telefono è bloccato, iOS assegna a ogni
+partita sulla schermata di blocco un identificatore tecnico (token).
+L'app lo manda al nostro server insieme al numero della partita, e il
+server lo usa per mandare gli aggiornamenti attraverso Firebase Cloud
+Messaging e Apple. Il token riguarda solo quella partita su quel
+telefono: non contiene dati anagrafici e smette di valere quando la
+partita sparisce dalla schermata di blocco.</p>
+
+<p>L'app lo manda anche se hai spento le notifiche. In quel caso il
+registro descritto qui sotto contiene soltanto il token del dispositivo,
+la lingua, le partite sulla schermata di blocco coi loro token e la data
+dell'ultimo contatto, e non ti arriva nessuna notifica. Per non mandare
+più niente, spegni «Partite sulla schermata di blocco» nelle Impostazioni
+dell'app.</p>
 
 <h2>Cosa conserva il nostro server</h2>
 
@@ -205,8 +233,8 @@ rel="noopener">informativa sulla privacy di Google</a>.</p>
 vale la pena annunciare. Per farlo tiene un registro dei dispositivi
 che hanno chiesto di essere avvisati.</p>
 
-<p>Di ogni dispositivo con almeno un avviso attivo il registro contiene
-<strong>soltanto</strong>:</p>
+<p>Di ogni dispositivo con almeno un avviso attivo, o una partita sulla
+schermata di blocco, il registro contiene <strong>soltanto</strong>:</p>
 
 <ul>
   <li>il token assegnato da Firebase a quell'installazione</li>
@@ -217,10 +245,17 @@ che hanno chiesto di essere avvisati.</p>
   cartellini, formazione ufficiale e così via), comprese le scelte fatte per
   un giocatore dentro una singola partita. I loro nomi, i nomi delle tue
   squadre e i crediti dell'asta non sono in questo registro</li>
+  <li>i creator della sezione Fanta da cui vuoi un avviso quando pubblicano,
+  con le voci che hai scelto per ognuno (probabili, consigli, scommesse,
+  Top e Flop 11, quando citano un giocatore della tua rosa). Per
+  quest'ultima il server usa gli identificativi dei giocatori già descritti
+  qui sopra, e non riceve altro della tua rosa</li>
   <li>se hai lasciato accesi i <strong>«Riepiloghi e novità»</strong></li>
   <li>la lingua, per scrivere l'avviso nella lingua giusta</li>
   <li>il sistema del telefono (iOS o Android) e la versione dell'app, per
   avvisarti quando ne esce una nuova che puoi già scaricare</li>
+  <li>su iPhone, le partite che hai sulla schermata di blocco, ognuna col
+  token che iOS le assegna, finché restano lì</li>
   <li>la data dell'ultimo contatto, per liberare le iscrizioni abbandonate</li>
 </ul>
 
@@ -264,8 +299,14 @@ server riceve l'indirizzo IP del dispositivo.</p>
 
 <p>Per le probabili formazioni delle nazionali il nostro server legge le
 liste dei convocati dalle pagine di <strong>Wikipedia</strong> delle
-nazionali. Anche queste richieste partono dal nostro server e non
-contengono nulla che ti riguardi.</p>
+nazionali, e per i capitani delle squadre le loro pagine di Wikipedia.
+Anche queste richieste partono dal nostro server e non contengono nulla
+che ti riguardi.</p>
+
+<p>Nella sezione Fanta trovi anche probabili, consigli, scommesse e Top e
+Flop 11 scritti da pagine di fantacalcio con cui collaboriamo (i
+creator). Le pubblicano sul nostro server, e l'app le legge da lì come
+gli altri dati: per leggerle non manda niente che ti riguardi.</p>
 
 <p>Come ogni servizio su internet, il nostro server riceve l'indirizzo
 IP da cui arriva ciascuna richiesta. Lo usiamo soltanto per limitare il
@@ -344,8 +385,8 @@ immediatezza:</p>
 
 <ul>
   <li><strong>spegnere le notifiche</strong> nell'app, compresi i
-  «Riepiloghi e novità»: l'iscrizione smette di ricevere qualsiasi
-  cosa;</li>
+  «Riepiloghi e novità», e le partite sulla schermata di blocco:
+  l'iscrizione smette di ricevere qualsiasi cosa;</li>
   <li><strong>disinstallare l'app</strong>: il token diventa non più
   valido e viene rimosso al primo invio fallito;</li>
   <li><strong>non fare nulla</strong>: dopo sessanta giorni senza
@@ -380,18 +421,19 @@ segnalate all'interno dell'app.</p>
 
 <h2 id="english">Privacy Policy — English</h2>
 
-<p>Last updated: 12 November 2026</p>
+<p>Last updated: 7 December 2026</p>
 
 <p>This policy explains how the <strong>Matchline</strong> app handles
 user information. Matchline is developed by Studio25Lab and provides
-football statistics on Serie A, the European cups and the main European
-and South American leagues.</p>
+football statistics on Italian football, the European and South American
+cups and the main leagues around the world.</p>
 
 <div class="nota">
   <p><strong>In short:</strong> Matchline requires no registration,
   creates no account and never asks for your name, email or any
   personal details. Your preferences stay on your device. There are three
-  exceptions: <strong>notifications</strong>, because if you turn them
+  exceptions: <strong>notifications</strong> and, on iPhone,
+  <strong>matches on the lock screen</strong>, because if you turn them
   on our server needs to know which device to notify and about what —
   and nothing more —, <strong>error reports</strong>, which tell us
   when the app breaks and which you can turn off in Settings, and the
@@ -421,13 +463,17 @@ storage:</p>
   <li>notification settings, including your choice about matchday
   recaps</li>
   <li>language, and light or dark theme</li>
+  <li>the order of the creators in the Fanta section</li>
   <li>how often live data refreshes</li>
+  <li>on iPhone, your choices about matches on the lock screen and the
+  crests shown there</li>
   <li>your choice about sending error reports</li>
 </ul>
 
 <p>These stay on your device and are removed when you uninstall the
-app. As long as notifications are off and you have not created a code for
-several devices, they never leave your phone.</p>
+app. As long as notifications and matches on the lock screen are off and
+you have not created a code for several devices, they never leave your
+phone.</p>
 
 <h3>Reading your squad from screenshots</h3>
 
@@ -484,8 +530,8 @@ nothing: the device just stops using it.</p>
 
 <p>If you enable notifications, the app uses <strong>Firebase Cloud
 Messaging</strong>, a Google service, to deliver alerts about the
-matches you chose to follow and, if you leave them on, matchday
-recaps.</p>
+matches you chose to follow, alerts from the creators you follow and,
+if you leave them on, matchday recaps.</p>
 
 <p>Firebase assigns your device a technical identifier (a token) needed
 to deliver messages. The token belongs to the app installation, not to
@@ -497,12 +543,33 @@ follow the matches and know who wants to be told what. The exact list
 of what it keeps is below.</p>
 
 <p>You can turn notifications off at any time, from the app's settings
-or your operating system's. From that moment the app stops sending
-anything.</p>
+or your operating system's. From that moment no notification reaches you
+and the app stops sending anything, except what is needed to update the
+matches on the lock screen, if you keep them on: see below.</p>
 
 <p>Google's own processing is governed by
 <a href="https://policies.google.com/privacy" target="_blank"
 rel="noopener">Google's privacy policy</a>.</p>
+
+<h3>Matches on the lock screen</h3>
+
+<p>On iPhone you can keep up to five matches you follow on the lock
+screen, with score, minute and scorers. You turn them on in the app's
+Settings, with «Matches on the lock screen».</p>
+
+<p>To update them while the phone is locked, iOS assigns each match on
+the lock screen a technical identifier (a token). The app sends it to
+our server together with the match number, and the server uses it to
+send the updates through Firebase Cloud Messaging and Apple. The token
+concerns only that match on that phone: it contains no personal details
+and stops working when the match leaves the lock screen.</p>
+
+<p>The app sends it even if you turned notifications off. In that case
+the register described below holds only the device token, your
+language, the matches on the lock screen with their tokens and the date
+of last contact, and no notification reaches you. To stop sending
+anything, turn off «Matches on the lock screen» in the app's
+Settings.</p>
 
 <h3>What our server keeps</h3>
 
@@ -511,8 +578,8 @@ closed, a service of ours follows the matches and decides what is worth
 announcing. To do that it keeps a register of the devices that asked to
 be notified.</p>
 
-<p>For each device with at least one alert switched on, the register
-holds <strong>only</strong>:</p>
+<p>For each device with at least one alert switched on, or a match on
+the lock screen, the register holds <strong>only</strong>:</p>
 
 <ul>
   <li>the token Firebase assigned to that installation</li>
@@ -523,10 +590,17 @@ holds <strong>only</strong>:</p>
   line-up and so on), including the choices made for a player inside a
   single match. Their names, your squad names and auction credits are not
   in this register</li>
+  <li>the creators in the Fanta section you want an alert from when they
+  publish, with the items you chose for each (predicted line-ups, tips,
+  bets, Top and Flop 11, when they mention a player in your squad). For
+  the last one the server uses the player identifiers described above, and
+  receives nothing else about your squad</li>
   <li>whether you left <strong>«Recaps and news»</strong> on</li>
   <li>your language, so the alert is written in the right one</li>
   <li>your phone's system (iOS or Android) and the app version, to tell
   you when a newer one is out and you can already download it</li>
+  <li>on iPhone, the matches you have on the lock screen, each with the
+  token iOS assigns it, for as long as they stay there</li>
   <li>the date of last contact, to clear out abandoned subscriptions</li>
 </ul>
 
@@ -570,8 +644,14 @@ downloaded from the internet, their server receives your device's IP
 address.</p>
 
 <p>For the national teams' predicted line-ups our server reads the squad
-lists from the national teams' <strong>Wikipedia</strong> pages. These
-requests also come from our server and contain nothing about you.</p>
+lists from the national teams' <strong>Wikipedia</strong> pages, and the
+team captains from the teams' Wikipedia pages. These requests also come
+from our server and contain nothing about you.</p>
+
+<p>In the Fanta section you also find predicted line-ups, tips, bets and
+Top and Flop 11 written by fantasy football pages we work with (the
+creators). They publish them on our server, and the app reads them from
+there like the other data: reading them sends nothing about you.</p>
 
 <p>Like any internet service, our server receives the IP address each
 request comes from. We use it only to limit how many requests a single
@@ -643,7 +723,8 @@ slowest:</p>
 
 <ul>
   <li><strong>turn notifications off</strong> in the app, «Recaps and
-  news» included: the subscription stops receiving anything;</li>
+  news» included, and the matches on the lock screen: the subscription
+  stops receiving anything;</li>
   <li><strong>uninstall the app</strong>: the token becomes invalid and
   is removed on the first failed delivery;</li>
   <li><strong>do nothing</strong>: after sixty days without contact the
