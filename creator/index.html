@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatchLine — Modulo per i creator</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0F1A33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+  /* Modulo per i creator: un file solo per il sito e per l'anteprima.
+     Ogni sezione spiega cosa chiediamo e come si vede nell'app, poi le domande. */
+  :root { --navy: #0F1A33; --card: #18294D; --card2: #1F3360; --verde: #22C55E; --giallo: #FACC15; --tenue: #A8B3C4; --riga: rgba(255,255,255,.12); }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--navy); color: #fff; -webkit-font-smoothing: antialiased;
+    font-family: Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+  main { max-width: 660px; margin: 0 auto; padding: 32px max(18px, env(safe-area-inset-left)) 64px; }
+  .marchio { font-weight: 800; color: var(--verde); letter-spacing: .02em; font-size: 14px; margin-bottom: 14px; }
+  h1 { font-size: 28px; font-weight: 800; margin: 0 0 10px; letter-spacing: -.02em; text-wrap: balance; }
+  h2 { font-size: 19px; font-weight: 800; margin: 36px 0 6px; }
+  h2 span { color: var(--verde); }
+  h3 { font-size: 17px; font-weight: 800; margin: 0 0 10px; }
+  p { line-height: 1.5; color: var(--tenue); margin: 0 0 12px; }
+  .punti { margin: 0 0 8px; padding-left: 18px; color: var(--tenue); line-height: 1.5; }
+  .punti li { margin-bottom: 4px; }
+  .punti b, p b { color: #fff; }
+  .card { background: var(--card); border-radius: 16px; padding: 16px; margin: 0 0 12px; }
+  label, .domanda { display: block; font-weight: 800; font-size: 14px; margin: 14px 0 6px; line-height: 1.35; }
+  .card > label:first-child, .card > .domanda:first-child { margin-top: 0; }
+  .aiuto { font-weight: 400; color: var(--tenue); font-size: 13px; display: block; margin-top: 2px; }
+  input[type=text], textarea { width: 100%; padding: 12px; border-radius: 10px;
+    border: 1px solid var(--riga); background: rgba(255,255,255,.06);
+    color: #fff; font: inherit; font-size: 16px; }
+  input[type=text]:focus, textarea:focus { outline: 2px solid var(--verde); outline-offset: 1px; }
+  textarea { min-height: 72px; resize: vertical; }
+  input[type=checkbox], input[type=radio] { accent-color: var(--verde); width: 18px; height: 18px; margin: 0; }
+  .scelte { display: flex; flex-wrap: wrap; gap: 8px; }
+  .scelte label { display: inline-flex; gap: 8px; align-items: center; font-weight: 600; margin: 0;
+    background: rgba(255,255,255,.07); padding: 9px 12px; border-radius: 10px; cursor: pointer; font-size: 14px; }
+  .scelte label:has(input:checked) { background: rgba(34,197,94,.18); outline: 1.5px solid var(--verde); }
+  .voce { padding: 0; overflow: hidden; }
+  .voce .testa { padding: 16px; }
+  .spiega { background: var(--card2); border-radius: 12px; padding: 12px 14px; margin: 0 0 12px; }
+  .spiega .tit { font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--giallo); margin-bottom: 6px; }
+  .spiega ul { margin: 0; padding-left: 18px; color: #DDE4EF; line-height: 1.5; font-size: 14px; }
+  .spiega li { margin-bottom: 4px; }
+  .esempio { font-size: 13px; color: var(--tenue); border-left: 3px solid var(--verde); padding-left: 10px; margin: 8px 0 0; }
+  .dettagli { display: none; border-top: 1px solid var(--riga); padding: 4px 16px 16px; }
+  .voce.aperta .dettagli { display: block; }
+  .riepilogo { border: 1.5px solid var(--verde); }
+  .riepilogo ul { margin: 0; padding-left: 18px; line-height: 1.55; }
+  .riepilogo .vuoto { color: var(--tenue); }
+  .tasti { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+  button { font: inherit; font-weight: 800; font-size: 16px; padding: 14px; border-radius: 14px; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  .primo { background: var(--verde); color: #0B1326; }
+  .secondo { background: rgba(255,255,255,.1); color: #fff; }
+  .esito { min-height: 22px; text-align: center; color: var(--verde); font-weight: 800; margin-top: 4px; }
+  #testo { display: none; margin-top: 10px; min-height: 180px; font-size: 13px; }
+  details.faq { background: var(--card); border-radius: 14px; padding: 12px 16px; margin-bottom: 8px; }
+  details.faq summary { font-weight: 800; cursor: pointer; }
+  details.faq p { margin: 8px 0 0; }
+  .nota { font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="marchio">MatchLine · per i creator</div>
+  <h1>Ciao! Tre minuti per partire bene</h1>
+  <p>Con queste risposte prepariamo la vostra pagina su MatchLine esattamente come la volete.
+  Per ogni sezione vi spieghiamo <b>cosa ci aspettiamo che pubblichiate</b> e <b>come si vedrà nell'app</b>,
+  così ci capiamo prima di cominciare.</p>
+  <ul class="punti">
+    <li><b>Nessun campo è obbligatorio.</b> Rispondete solo a quello che vi interessa.</li>
+    <li><b>Potete partire con una sezione sola</b> e aggiungerne altre più avanti, scrivendocelo.</li>
+    <li>Le risposte non si salvano sul nostro sito: alla fine le copiate e ce le mandate in chat, o per email.</li>
+  </ul>
+
+  <form id="modulo" onsubmit="return false" autocomplete="off">
+
+    <h2><span>1.</span> Chi siete</h2>
+    <div class="card">
+      <label for="nome">Il nome come volete che compaia nell'app</label>
+      <input type="text" id="nome" data-domanda="Nome nell'app">
+
+      <div class="domanda">Chi pubblica sulla pagina?</div>
+      <div class="scelte" data-domanda="Chi pubblica">
+        <label><input type="radio" name="chi" value="Una persona sola"> Una persona sola</label>
+        <label><input type="radio" name="chi" value="Siamo in più"> Siamo in più</label>
+      </div>
+
+      <label for="referente">Chi tiene i contatti con noi, e dove gli scriviamo?
+        <span class="aiuto">Nome, e Telegram, WhatsApp o email. È anche chi accetta l'accordo.</span></label>
+      <input type="text" id="referente" data-domanda="Referente e contatto">
+
+      <label for="link">I vostri profili
+        <span class="aiuto">Instagram, Telegram (canale o gruppo), TikTok, YouTube, Twitch, sito. Oggi nell'app ci sono i tasti per Instagram e Telegram; gli altri li segniamo per quando arriveranno.</span></label>
+      <textarea id="link" data-domanda="Profili"></textarea>
+
+      <div class="domanda">Giocate al classico o al Mantra?</div>
+      <div class="scelte" data-domanda="Classico o Mantra" id="gioco">
+        <label><input type="radio" name="gioco" value="Classico"> Classico</label>
+        <label><input type="radio" name="gioco" value="Mantra"> Mantra</label>
+        <label><input type="radio" name="gioco" value="Tutti e due"> Tutti e due</label>
+      </div>
+      <div id="mantra" hidden>
+        <div class="domanda">Volete il ruolo Mantra accanto a ogni giocatore che citate? <span class="aiuto">Quello del listone ufficiale, accanto al ruolo classico (es. «D · E;W»).</span></div>
+        <div class="scelte" data-domanda="Ruoli Mantra accanto ai giocatori">
+          <label><input type="radio" name="ruolimantra" value="Sì"> Sì</label>
+          <label><input type="radio" name="ruolimantra" value="No"> No</label>
+        </div>
+      </div>
+
+      <label for="altreapp">Lavorate già con un'altra app o un altro sito di fanta?
+        <span class="aiuto">Non vi chiediamo esclusiva. Se avete un contratto con altri, ditecelo e controllate voi cosa vi permette.</span></label>
+      <input type="text" id="altreapp" data-domanda="Altre app o siti con cui lavorano">
+      <p class="nota" style="margin:12px 0 0">Il logo mandatecelo in chat o per email, in alta qualità e meglio quadrato.</p>
+    </div>
+
+    <h2><span>2.</span> Cosa pubblicate</h2>
+    <p>Per ogni sezione scegliete <b>Sì, da subito</b>, <b>Più avanti</b> o <b>No</b>: si aprono le domande.
+    Nella vostra pagina e nell'app ci saranno solo le sezioni che scegliete.</p>
+
+    <!-- PROBABILI -->
+    <div class="card voce" data-voce="Probabili formazioni">
+      <div class="testa">
+        <h3>Probabili formazioni</h3>
+        <div class="spiega">
+          <div class="tit">Cosa vi chiediamo</div>
+          <ul>
+            <li>Gli <b>undici che secondo voi partono titolari</b>, partita per partita, <b>prima</b> della giornata.</li>
+            <li>Potete partire dalle probabili di MatchLine e <b>cambiare solo i giocatori che volete</b>, oppure scriverle da zero.</li>
+            <li>Se volete: la percentuale accanto ai titolari, i ballottaggi (sempre fra giocatori dello stesso ruolo), la vostra panchina.</li>
+          </ul>
+          <div class="tit" style="margin-top:10px">Nell'app</div>
+          <ul>
+            <li>Sul campo, nella vostra linguetta della sezione Fanta, col vostro nome e i vostri tasti sopra.</li>
+            <li>Chi ha un vostro titolare in rosa lo trova segnato.</li>
+          </ul>
+          <p class="esempio">Come si vede: <b>Bologna-Roma · 3-4-2-1</b>, Odgaard 55%, e sotto il ballottaggio Orsolini 60% · Bernardeschi 40%.</p>
+        </div>
+        <div class="scelte stato" data-domanda="Stato">
+          <label><input type="radio" name="s-prob" value="Sì, da subito"> Sì, da subito</label>
+          <label><input type="radio" name="s-prob" value="Più avanti"> Più avanti</label>
+          <label><input type="radio" name="s-prob" value="No"> No</label>
+        </div>
+      </div>
+      <div class="dettagli">
+        <label>Tutte e 20 le squadre o solo alcune? Quali?</label>
+        <input type="text" data-domanda="Squadre">
+        <div class="domanda">Da dove partite?</div>
+        <div class="scelte" data-domanda="Da dove partono">
+          <label><input type="radio" name="p-base" value="Dalle probabili di MatchLine, cambiando solo qualcuno"> Dalle vostre, cambiando qualcuno</label>
+          <label><input type="radio" name="p-base" value="Da zero"> Da zero</label>
+        </div>
+        <div class="domanda">La percentuale accanto ai titolari?</div>
+        <div class="scelte" data-domanda="Percentuali">
+          <label><input type="radio" name="p-perc" value="Per tutti"> Per tutti</label>
+          <label><input type="radio" name="p-perc" value="Solo per chi è in dubbio"> Solo chi è in dubbio</label>
+          <label><input type="radio" name="p-perc" value="No"> No</label>
+        </div>
+        <div class="domanda">I ballottaggi?</div>
+        <div class="scelte" data-domanda="Ballottaggi">
+          <label><input type="radio" name="p-ball" value="Sì"> Sì</label>
+          <label><input type="radio" name="p-ball" value="No"> No</label>
+        </div>
+        <div class="domanda">La panchina</div>
+        <div class="scelte" data-domanda="Panchina">
+          <label><input type="radio" name="p-panc" value="La scrivono loro"> La scriviamo noi</label>
+          <label><input type="radio" name="p-panc" value="Quella di MatchLine"> Lasciamo la vostra</label>
+        </div>
+        <label>Quando le pubblicate la prima volta, e fino a quando le aggiornate?
+          <span class="aiuto">Es. il venerdì sera, e le ritocchiamo fino a un'ora prima della partita.</span></label>
+        <input type="text" data-domanda="Quando">
+        <label>Come le chiamate voi?</label>
+        <input type="text" data-domanda="Come la chiamano" placeholder="es. Probabili, Formazioni, Le nostre 11">
+      </div>
+    </div>
+
+    <!-- CONSIGLI -->
+    <div class="card voce" data-voce="Consigli di giornata">
+      <div class="testa">
+        <h3>Consigli di giornata</h3>
+        <div class="spiega">
+          <div class="tit">Cosa vi chiediamo</div>
+          <ul>
+            <li><b>Chi schierare e chi no</b> per la giornata che sta per cominciare.</li>
+            <li>Ogni consiglio è un giocatore, <b>consigliato o sconsigliato</b>, con il <b>perché in una riga</b>.</li>
+            <li>Se volete, le stelle da 1 a 5 per dire quanto ci credete.</li>
+          </ul>
+          <div class="tit" style="margin-top:10px">Nell'app</div>
+          <ul>
+            <li>Nella vostra linguetta, divisi per partita.</li>
+            <li>Nella Rosa Fanta di chi ha quel giocatore, col vostro nome accanto. Toccandolo arriva alla vostra pagina.</li>
+          </ul>
+          <p class="esempio">Come si vede: <b>Krstović · Consigliato ★★★★</b> e sotto, in una riga, il vostro perché.</p>
+        </div>
+        <div class="scelte stato" data-domanda="Stato">
+          <label><input type="radio" name="s-cons" value="Sì, da subito"> Sì, da subito</label>
+          <label><input type="radio" name="s-cons" value="Più avanti"> Più avanti</label>
+          <label><input type="radio" name="s-cons" value="No"> No</label>
+        </div>
+      </div>
+      <div class="dettagli">
+        <div class="domanda">Consigliati, sconsigliati o tutti e due?</div>
+        <div class="scelte" data-domanda="Tipo">
+          <label><input type="radio" name="c-tipo" value="Consigliati"> Consigliati</label>
+          <label><input type="radio" name="c-tipo" value="Sconsigliati"> Sconsigliati</label>
+          <label><input type="radio" name="c-tipo" value="Tutti e due"> Tutti e due</label>
+        </div>
+        <div class="domanda">Con le stelle?</div>
+        <div class="scelte" data-domanda="Stelle">
+          <label><input type="radio" name="c-stelle" value="Sì"> Sì</label>
+          <label><input type="radio" name="c-stelle" value="No"> No</label>
+        </div>
+        <label>Quanti più o meno per giornata?</label>
+        <input type="text" data-domanda="Quanti">
+        <label>Quando li pubblicate? <span class="aiuto">Giorno e ora tipici.</span></label>
+        <input type="text" data-domanda="Quando">
+        <label>Come li chiamate voi?</label>
+        <input type="text" data-domanda="Come la chiamano" placeholder="es. Consigli, Chi schierare, I nostri sì e no">
+      </div>
+    </div>
+
+    <!-- SCOMMESSE -->
+    <div class="card voce" data-voce="Scommesse">
+      <div class="testa">
+        <h3>Scommesse</h3>
+        <div class="spiega">
+          <div class="tit">Cosa vi chiediamo</div>
+          <ul>
+            <li>I <b>giocatori a sorpresa su cui rischiare</b>: quelli che in pochi schierano e che secondo voi possono fare bonus.</li>
+            <li>Un giocatore per riga, con il perché. C'è chi le chiama «sorprese» o «colpi»: è la stessa sezione.</li>
+            <li>Non sono scommesse con soldi: niente quote, bookmaker o siti di gioco.</li>
+          </ul>
+          <div class="tit" style="margin-top:10px">Nell'app</div>
+          <ul><li>In una linguetta a parte nella vostra pagina, e nella Rosa Fanta di chi ha quel giocatore.</li></ul>
+          <p class="esempio">Come si vede: <b>Douvikas</b> e sotto, in una riga, perché secondo voi vale il rischio.</p>
+        </div>
+        <div class="scelte stato" data-domanda="Stato">
+          <label><input type="radio" name="s-scom" value="Sì, da subito"> Sì, da subito</label>
+          <label><input type="radio" name="s-scom" value="Più avanti"> Più avanti</label>
+          <label><input type="radio" name="s-scom" value="No"> No</label>
+        </div>
+      </div>
+      <div class="dettagli">
+        <label>Quante per giornata?</label>
+        <input type="text" data-domanda="Quante">
+        <label>Come le chiamate voi?</label>
+        <input type="text" data-domanda="Come la chiamano" placeholder="es. Scommesse, Sorprese, Colpi">
+      </div>
+    </div>
+
+    <!-- TOP 11 -->
+    <div class="card voce" data-voce="Top 11">
+      <div class="testa">
+        <h3>Top 11</h3>
+        <div class="spiega">
+          <div class="tit">Qui serve capirsi bene: sono due cose diverse</div>
+          <ul>
+            <li><b>Top 11 da schierare</b>: <b>prima</b> della giornata, la formazione ideale che vi sentite di consigliare.</li>
+            <li><b>Top 11 di giornata</b>: <b>a partite finite</b>, gli undici che hanno giocato meglio.</li>
+            <li>In tutti e due i casi: un modulo, undici giocatori e, se volete, il vostro voto e una riga di commento per ognuno.</li>
+          </ul>
+          <div class="tit" style="margin-top:10px">Nell'app</div>
+          <ul><li>Sul campo, nella vostra linguetta, col nome giusto: «da schierare» o «di giornata».</li></ul>
+        </div>
+        <div class="scelte stato" data-domanda="Stato">
+          <label><input type="radio" name="s-top" value="Sì, da subito"> Sì, da subito</label>
+          <label><input type="radio" name="s-top" value="Più avanti"> Più avanti</label>
+          <label><input type="radio" name="s-top" value="No"> No</label>
+        </div>
+      </div>
+      <div class="dettagli">
+        <div class="domanda">Quale delle due?</div>
+        <div class="scelte" data-domanda="Quale">
+          <label><input type="radio" name="t-quale" value="Da schierare, prima della giornata"> Da schierare, prima</label>
+          <label><input type="radio" name="t-quale" value="Di giornata, a partite finite"> Di giornata, dopo</label>
+        </div>
+        <div class="domanda">Con i vostri voti?</div>
+        <div class="scelte" data-domanda="Voti">
+          <label><input type="radio" name="t-voti" value="Sì"> Sì</label>
+          <label><input type="radio" name="t-voti" value="No"> No</label>
+        </div>
+        <div class="domanda">Con un commento per ogni giocatore?</div>
+        <div class="scelte" data-domanda="Commento">
+          <label><input type="radio" name="t-comm" value="Sì"> Sì</label>
+          <label><input type="radio" name="t-comm" value="No"> No</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOP 11 -->
+    <div class="card voce" data-voce="Flop 11">
+      <div class="testa">
+        <h3>Flop 11</h3>
+        <div class="spiega">
+          <div class="tit">Cosa vi chiediamo</div>
+          <ul><li><b>A partite finite</b>, gli undici che hanno giocato peggio, con il vostro voto se volete.</li></ul>
+          <div class="tit" style="margin-top:10px">Nell'app</div>
+          <ul><li>Sul campo, accanto alla Top 11, in rosso.</li></ul>
+        </div>
+        <div class="scelte stato" data-domanda="Stato">
+          <label><input type="radio" name="s-flop" value="Sì, da subito"> Sì, da subito</label>
+          <label><input type="radio" name="s-flop" value="Più avanti"> Più avanti</label>
+          <label><input type="radio" name="s-flop" value="No"> No</label>
+        </div>
+      </div>
+      <div class="dettagli">
+        <div class="domanda">Con i vostri voti?</div>
+        <div class="scelte" data-domanda="Voti">
+          <label><input type="radio" name="f-voti" value="Sì"> Sì</label>
+          <label><input type="radio" name="f-voti" value="No"> No</label>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <label for="metodo">Avete un vostro metodo?
+        <span class="aiuto">Un indice, un punteggio, delle fasce: raccontatecelo e vediamo insieme come inserirlo.</span></label>
+      <textarea id="metodo" data-domanda="Metodo loro"></textarea>
+      <label for="altro">Altro che vorreste pubblicare e qui non c'è</label>
+      <textarea id="altro" data-domanda="Altro da pubblicare"></textarea>
+    </div>
+
+    <h2><span>3.</span> Notifiche</h2>
+    <div class="card">
+      <p>Chi vi segue nell'app può scegliere di ricevere una notifica quando pubblicate, sezione per sezione.
+      La notifica parte <b>qualche minuto dopo che avete finito</b>, così avete il tempo di correggere, e <b>solo fra le 9 e le 22</b>:
+      quello che pubblicate di notte arriva la mattina. Chi ha in rosa un giocatore che citate può ricevere una notifica proprio su quello.</p>
+      <label for="notifiche">Per quali sezioni vi piacerebbe?</label>
+      <input type="text" id="notifiche" data-domanda="Notifiche per">
+    </div>
+
+    <h2><span>4.</span> Come vi presentiamo</h2>
+    <div class="card">
+      <label for="frase">Una frase su di voi, per la vostra linguetta <span class="aiuto">Al massimo due righe.</span></label>
+      <textarea id="frase" data-domanda="Frase di presentazione" maxlength="160"></textarea>
+      <label for="colore">Il vostro colore, se ne avete uno</label>
+      <input type="text" id="colore" data-domanda="Colore" placeholder="es. verde scuro, o #1E2A44">
+    </div>
+
+    <h2><span>5.</span> L'unica cosa che vi chiediamo</h2>
+    <div class="card">
+      <p>È gratis, ora e in futuro. In cambio vi chiediamo solo di <b>dire a chi vi segue che vi trova anche su MatchLine</b>. Dove pensate di farlo?</p>
+      <div class="scelte" data-domanda="Dove citano MatchLine">
+        <label><input type="checkbox" value="Nella bio"> Nella bio</label>
+        <label><input type="checkbox" value="Nei post"> Nei post</label>
+        <label><input type="checkbox" value="Nelle storie"> Nelle storie</label>
+        <label><input type="checkbox" value="Nelle live"> Nelle live</label>
+        <label><input type="checkbox" value="Su Telegram"> Su Telegram</label>
+      </div>
+    </div>
+
+    <h2><span>6.</span> Domande per noi</h2>
+    <div class="card">
+      <label for="domande">C'è qualcosa che non vi è chiaro, o che vorreste fare diversamente?</label>
+      <textarea id="domande" data-domanda="Domande"></textarea>
+    </div>
+
+    <h2><span>7.</span> Riepilogo</h2>
+    <div class="card riepilogo">
+      <p style="color:#fff;margin-bottom:8px"><b>Ecco cosa vedrete nell'app, secondo le vostre risposte.</b> Se qualcosa non torna, cambiatelo sopra.</p>
+      <ul id="riepilogo"></ul>
+    </div>
+
+    <div class="tasti">
+      <button type="button" class="primo" id="copia">Copia le risposte</button>
+      <button type="button" class="secondo" id="email">Invia per email</button>
+    </div>
+    <div class="esito" id="esito" aria-live="polite"></div>
+    <textarea id="testo" readonly aria-label="Le vostre risposte da copiare"></textarea>
+    <p class="nota" style="margin-top:12px">Copiate le risposte e incollatele nella chat con noi. Finché non le mandate restano solo su questo telefono.</p>
+
+    <h2>Le domande che ci fanno più spesso</h2>
+    <details class="faq"><summary>Devo compilare tutto?</summary>
+      <p>No. Rispondete solo a quello che vi interessa: il resto lo decidiamo insieme in chat.</p></details>
+    <details class="faq"><summary>Posso cambiare idea dopo?</summary>
+      <p>Sì. Aggiungere o togliere una sezione si fa in un attimo: basta scrivercelo.</p></details>
+    <details class="faq"><summary>Da dove vengono i dati dell'app?</summary>
+      <p>Risultati, formazioni ufficiali e statistiche arrivano in diretta da un fornitore professionale di dati sul calcio. Le probabili, i voti e le medie MatchLine li calcoliamo noi con quei dati.</p></details>
+    <details class="faq"><summary>Lavoro già con un'altra app: posso?</summary>
+      <p>Non vi chiediamo esclusiva. Se avete un contratto con un'altra app, controllate voi cosa vi permette.</p></details>
+    <details class="faq"><summary>Posso mettere sponsor o codici sconto?</summary>
+      <p>Nella vostra pagina su MatchLine no: niente pubblicità, codici sconto o scommesse con soldi. Sui vostri canali siete liberi.</p></details>
+    <details class="faq"><summary>Chi vede la mia pagina prima che sia pronta?</summary>
+      <p>Nessuno. Vi mandiamo il link alla vostra pagina con un codice solo vostro: potete provarla con calma, e nell'app non si vede niente finché non ci dite ok.</p></details>
+    <details class="faq"><summary>I contenuti di chi sono?</summary>
+      <p>Vostri. Potete continuare a pubblicarli dove volete, e smettere quando volete scrivendocelo.</p></details>
+  </form>
+</main>
+<script>
+(function () {
+  var EMAIL = "infostudio25lab@gmail.com";
+  var BOZZA = "matchline-modulo-creator";
+  var modulo = document.getElementById("modulo");
+
+  // Una sezione scelta (da subito o più avanti) apre le sue domande.
+  function aggiornaVoci() {
+    document.querySelectorAll(".voce").forEach(function (v) {
+      var s = v.querySelector(".stato input:checked");
+      v.classList.toggle("aperta", !!s && s.value !== "No");
+    });
+    var g = document.querySelector("#gioco input:checked");
+    document.getElementById("mantra").hidden = !(g && g.value !== "Classico");
+  }
+
+  function risposta(el) {
+    if (el.classList.contains("scelte")) {
+      var tutte = el.querySelectorAll("input:checked");
+      return Array.prototype.map.call(tutte, function (i) { return i.value; }).join(", ");
+    }
+    return (el.value || "").trim();
+  }
+
+  function valore(voce, domanda) {
+    var el = voce.querySelector('[data-domanda="' + domanda + '"]');
+    return el ? risposta(el) : "";
+  }
+
+  // Le righe in parole, sezione per sezione: quello che si vedrà nell'app.
+  function riepilogo() {
+    var out = [];
+    document.querySelectorAll(".voce").forEach(function (v) {
+      var stato = valore(v, "Stato"), nome = v.getAttribute("data-voce");
+      if (!stato || stato === "No") return;
+      var dopo = stato === "Più avanti" ? " (più avanti)" : "";
+      var d = [];
+      if (nome === "Probabili formazioni") {
+        var sq = valore(v, "Squadre"); if (sq) d.push("squadre: " + sq);
+        var base = valore(v, "Da dove partono"); if (base) d.push(base.indexOf("MatchLine") >= 0 ? "partendo dalle probabili MatchLine" : "scritte da zero");
+        var pc = valore(v, "Percentuali"); if (pc && pc !== "No") d.push("percentuali " + pc.toLowerCase());
+        if (valore(v, "Ballottaggi") === "Sì") d.push("coi ballottaggi");
+        if (valore(v, "Panchina") === "La scrivono loro") d.push("con la vostra panchina");
+      } else if (nome === "Consigli di giornata") {
+        var t = valore(v, "Tipo"); if (t) d.push(t.toLowerCase());
+        d.push("col perché in una riga");
+        if (valore(v, "Stelle") === "Sì") d.push("con le stelle");
+      } else if (nome === "Scommesse") {
+        d.push("un giocatore per riga col perché");
+      } else if (nome === "Top 11") {
+        var q = valore(v, "Quale"); d.push(q ? q.toLowerCase() : "da chiarire: prima o dopo la giornata?");
+        if (valore(v, "Voti") === "Sì") d.push("coi vostri voti");
+        if (valore(v, "Commento") === "Sì") d.push("con un commento a giocatore");
+      } else if (nome === "Flop 11") {
+        d.push("a partite finite");
+        if (valore(v, "Voti") === "Sì") d.push("coi vostri voti");
+      }
+      var come = valore(v, "Come la chiamano");
+      out.push(nome + (come ? " («" + come + "»)" : "") + dopo + (d.length ? ": " + d.join(", ") : ""));
+    });
+    var m = document.querySelector('[data-domanda="Ruoli Mantra accanto ai giocatori"] input:checked');
+    if (m && m.value === "Sì" && !document.getElementById("mantra").hidden) out.push("Accanto a ogni giocatore anche il ruolo Mantra");
+    return out;
+  }
+
+  function disegnaRiepilogo() {
+    var ul = document.getElementById("riepilogo");
+    ul.textContent = "";
+    var r = riepilogo();
+    if (!r.length) { var li = document.createElement("li"); li.className = "vuoto"; li.textContent = "Scegliete almeno una sezione qui sopra."; ul.appendChild(li); return; }
+    r.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  }
+
+  function testo() {
+    var t = ["MODULO CREATOR MATCHLINE", ""];
+    modulo.querySelectorAll("[data-domanda]").forEach(function (el) {
+      if (el.closest(".voce") || el.closest("[hidden]")) return;
+      var r = risposta(el);
+      if (r) t.push("- " + el.getAttribute("data-domanda") + ": " + r);
+    });
+    document.querySelectorAll(".voce").forEach(function (v) {
+      var stato = valore(v, "Stato");
+      if (!stato) return;
+      t.push(""); t.push(v.getAttribute("data-voce").toUpperCase() + ": " + stato);
+      if (stato === "No") return;
+      v.querySelectorAll(".dettagli [data-domanda]").forEach(function (el) {
+        var r = risposta(el);
+        if (r) t.push("- " + el.getAttribute("data-domanda") + ": " + r);
+      });
+    });
+    var r = riepilogo();
+    if (r.length) { t.push(""); t.push("RIEPILOGO: COSA VEDRANNO NELL'APP"); r.forEach(function (x) { t.push("- " + x); }); }
+    return t.join("\n");
+  }
+
+  // La bozza resta sul telefono: chi passa a Instagram a metà ritrova le risposte.
+  function campi() { return Array.prototype.filter.call(modulo.querySelectorAll("input, textarea"), function (el) { return el.id !== "testo"; }); }
+  function salva() {
+    var dati = campi().map(function (el) { return (el.type === "radio" || el.type === "checkbox") ? el.checked : el.value; });
+    try { localStorage.setItem(BOZZA, JSON.stringify(dati)); } catch (e) {}
+  }
+  function riprendi() {
+    var dati = null;
+    try { dati = JSON.parse(localStorage.getItem(BOZZA) || "null"); } catch (e) {}
+    if (!Array.isArray(dati)) return;
+    campi().forEach(function (el, i) {
+      if (i >= dati.length) return;
+      if (el.type === "radio" || el.type === "checkbox") el.checked = dati[i] === true;
+      else if (typeof dati[i] === "string") el.value = dati[i];
+    });
+  }
+
+  function esito(m) { document.getElementById("esito").textContent = m; }
+  function mostraTesto(t) {
+    var ta = document.getElementById("testo");
+    ta.value = t; ta.style.display = "block"; ta.focus(); ta.select();
+  }
+
+  function aggiorna() { aggiornaVoci(); disegnaRiepilogo(); salva(); }
+  modulo.addEventListener("input", aggiorna);
+  modulo.addEventListener("change", aggiorna);
+
+  document.getElementById("copia").addEventListener("click", function () {
+    var t = testo();
+    var fatto = function () { esito("Copiate! Ora incollatele nella chat con noi."); };
+    var ripiego = function () { mostraTesto(t); esito("Copiatele da qui sotto: sono già selezionate."); };
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(fatto, ripiego);
+      else ripiego();
+    } catch (e) { ripiego(); }
+  });
+
+  document.getElementById("email").addEventListener("click", function () {
+    var t = testo();
+    var nome = document.getElementById("nome").value.trim() || "nuovo creator";
+    mostraTesto(t);
+    esito("Se l'email non si apre, copiate il testo qui sotto.");
+    try {
+      location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Modulo creator - " + nome) + "&body=" + encodeURIComponent(t);
+    } catch (e) {}
+  });
+
+  riprendi(); aggiornaVoci(); disegnaRiepilogo();
+})();
+</script>
+</body>
+</html>
